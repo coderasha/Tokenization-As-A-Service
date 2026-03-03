@@ -1,0 +1,11 @@
+{
+  "name": "@taas/fabric",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Chaincode build handled by Fabric toolchain'",
+    "test": "echo 'Add Fabric integration tests'",
+    "lint": "echo 'Add Fabric linter'",
+    "typecheck": "echo 'No TypeScript in chaincode package'"
+  }
+}

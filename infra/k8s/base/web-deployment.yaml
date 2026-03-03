@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taas-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: taas-web
+  template:
+    metadata:
+      labels:
+        app: taas-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/taas/web:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NEXT_PUBLIC_API_BASE_URL
+              value: https://api.taas.example.com
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taas-web
+spec:
+  selector:
+    app: taas-web
+  ports:
+    - port: 80
+      targetPort: 3000

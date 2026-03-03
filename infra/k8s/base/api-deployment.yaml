@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taas-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: taas-api
+  template:
+    metadata:
+      labels:
+        app: taas-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/taas/api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: ASSET_BUCKET_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: taas-secrets
+                  key: ASSET_BUCKET_NAME
+            - name: CLOUDFRONT_BASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: taas-secrets
+                  key: CLOUDFRONT_BASE_URL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taas-api
+spec:
+  selector:
+    app: taas-api
+  ports:
+    - port: 80
+      targetPort: 8080

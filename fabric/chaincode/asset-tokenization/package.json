@@ -1,0 +1,14 @@
+{
+  "name": "asset-tokenization-chaincode",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "echo 'Implement chaincode unit tests'"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.5.5",
+    "fabric-shim": "^2.5.5"
+  }
+}
